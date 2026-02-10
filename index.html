@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Egypt Travel Planner - World-Class Trip Planning System</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>🌍 Egypt Travel Planner</h1>
+            <p class="subtitle">World-Class Trip Planning System</p>
+            <div class="controls">
+                <button id="themeToggle" class="theme-btn">🌙 Dark Mode</button>
+                <select id="languageSelect" class="lang-select">
+                    <option value="en">English</option>
+                    <option value="ar">العربية</option>
+                    <option value="fr">Français</option>
+                </select>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <section class="input-section">
+                <h2 id="inputTitle">Plan Your Egyptian Adventure</h2>
+                <form id="travelForm">
+                    <div class="form-group">
+                        <label for="destination" id="destLabel">Destination (Governorate):</label>
+                        <select id="destination" required>
+                            <option value="">Select Governorate</option>
+                            <!-- Options will be populated dynamically -->
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="days" id="daysLabel">Number of Days:</label>
+                            <input type="number" id="days" min="1" max="90" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="travelers" id="travelersLabel">Number of Travelers:</label>
+                            <input type="number" id="travelers" min="1" max="20" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="budget" id="budgetLabel">Total Budget:</label>
+                            <input type="number" id="budget" min="100" step="100" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="currency" id="currencyLabel">Currency:</label>
+                            <select id="currency">
+                                <option value="USD">USD ($)</option>
+                                <option value="EUR">EUR (€)</option>
+                                <option value="GBP">GBP (£)</option>
+                                <option value="EGP">EGP (ج.م)</option>
+                                <option value="JPY">JPY (¥)</option>
+                                <option value="CAD">CAD (C$)</option>
+                                <option value="AUD">AUD (A$)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="style" id="styleLabel">Travel Style:</label>
+                            <select id="style" required>
+                                <option value="budget">Budget</option>
+                                <option value="balanced" selected>Balanced</option>
+                                <option value="comfortable">Comfortable</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="pace" id="paceLabel">Pace:</label>
+                            <select id="pace" required>
+                                <option value="relaxed">Relaxed</option>
+                                <option value="balanced" selected>Balanced</option>
+                                <option value="intensive">Intensive</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="plan-btn" id="planBtn">Generate Travel Plan</button>
+                </form>
+            </section>
+
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <div class="verdict-section">
+                    <div class="score-badge" id="scoreBadge">--</div>
+                    <h2 id="verdictTitle">Plan Analysis</h2>
+                    <p id="verdictText">Your plan analysis will appear here...</p>
+                </div>
+
+                <div class="expandable-section">
+                    <button class="section-toggle" id="strengthsToggle">✓ Strengths</button>
+                    <div class="section-content" id="strengthsContent" style="display: none;">
+                        <ul id="strengthsList"></ul>
+                    </div>
+                </div>
+
+                <div class="expandable-section">
+                    <button class="section-toggle" id="risksToggle">⚠️ Risks & Warnings</button>
+                    <div class="section-content" id="risksContent" style="display: none;">
+                        <ul id="risksList"></ul>
+                    </div>
+                </div>
+
+                <div class="expandable-section">
+                    <button class="section-toggle" id="allowsToggle">✅ What This Plan Allows</button>
+                    <div class="section-content" id="allowsContent" style="display: none;">
+                        <ul id="allowsList"></ul>
+                    </div>
+                </div>
+
+                <div class="expandable-section">
+                    <button class="section-toggle" id="limitsToggle">❌ What This Plan Does NOT Allow</button>
+                    <div class="section-content" id="limitsContent" style="display: none;">
+                        <ul id="limitsList"></ul>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="savePlanBtn" class="action-btn" disabled>💾 Save Plan</button>
+                    <button id="modifyPlanBtn" class="action-btn secondary">✏️ Modify Plan</button>
+                </div>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <p id="copyrightText">© 2026 Egypt Travel Planner - World-Class Trip Planning System</p>
+        </footer>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-firestore-compat.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/state.js"></script>
+    <script src="js/engines.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/firebase.js"></script>
+</body>
+</html>
